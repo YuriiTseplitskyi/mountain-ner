@@ -1,7 +1,6 @@
 accelerate==1.16.0
 datasets==5.2.0
 numpy==2.5.5
-opencv-python-headless==5.1.0.95
 pandas==3.1.2
 seqeval==1.2.2
 torch==2.16.0

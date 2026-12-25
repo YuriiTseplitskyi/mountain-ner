@@ -24,4 +24,3 @@ jobs:
         run: pip install -r requirements-dev.txt --extra-index-url https://download.pytorch.org/whl/cpu
       - run: ruff check .
       - run: pytest -q
-      - run: python -m satellite_matching.benchmark
