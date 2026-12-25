@@ -2,6 +2,8 @@
 
 Full run (GPU):   python -m mountain_ner.train --output model
 Quick check:      python -m mountain_ner.train --smoke --output model
+
+The defaults are those of the published model: 3 epochs, 4,155 steps of 64 sentences.
 """
 
 import argparse
@@ -26,7 +28,7 @@ def train(
     base_model: str,
     output: str,
     epochs: float = 3,
-    batch_size: int = 32,
+    batch_size: int = 64,
     learning_rate: float = 5e-5,
     warmup_steps: int = 500,
     seed: int = 42,
@@ -77,7 +79,7 @@ def main() -> None:
     parser.add_argument("--output", default="model", help="folder for the trained model")
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--epochs", type=float, default=3)
-    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--learning-rate", type=float, default=5e-5)
     parser.add_argument("--warmup-steps", type=int, default=500)
     parser.add_argument("--seed", type=int, default=42)

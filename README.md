@@ -19,8 +19,9 @@ SIFT matches between a snowy December image and a March image of the same place 
 
 Trained on 88,619 sentences, measured on 22,110. **The test split was also the validation split after
 every epoch**, so there is no untouched test set. The scores count single words: "Mont Blanc" is two
-hits or misses, not one name. The table is the 2024 training log (`results/ner_epochs.csv`, also on
-the [model page](https://huggingface.co/Gepe55o/mountain-ner-bert-base)).
+hits or misses, not one name. The table is the 2024 training log
+(`results/ner_epochs.csv`), and `trainer_state.json` next to the
+[published model](https://huggingface.co/Gepe55o/mountain-ner-bert-base) holds the same numbers.
 
 A check of the published model on the first 1,000 test sentences (3,242 mountain words) with
 `mountain_ner.evaluate` gives precision 0.8901, recall 0.9241, F1 0.9068.
@@ -125,7 +126,7 @@ Score the model and train it:
 ```bash
 python -m mountain_ner.evaluate --limit 1000       # about 2 minutes on a laptop CPU
 python -m mountain_ner.train --smoke --output model # 8 sentences, checks that training runs
-python -m mountain_ner.train --output model         # full run: 3 epochs, batch 32, needs a GPU
+python -m mountain_ner.train --output model         # full run: 3 epochs, batch 64, needs a GPU
 ```
 
 ## Test
