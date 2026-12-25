@@ -158,6 +158,8 @@ ruff check . && pytest
   The NERetrieve part was only tested on a small example, because its source files are large.
 - Five image pairs are too few to rank SIFT and ORB in general. The number of keypoints was raised from
   500 to 5,000 after looking at these pairs: with 500, SIFT also fails on `Random`.
+- On Python 3.12.0 some commands end with a `ResourceTracker` traceback from the `multiprocess` package. It comes
+  after the work is done and does not change the result.
 
 ## License
 
